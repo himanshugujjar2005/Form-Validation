@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form create through JS</title>
+    <style>
+      body {
+        background: linear-gradient(to right, #ff7e5f, #feb47b);
+        color: black;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      #container {
+        width: 400px;
+        background-color: white; /* yahan white set kiya */
+        /* border: 2px solid black; */
+        padding: 20px;
+        border-radius: 8px;
+
+        display: flex;
+        justify-content: center;
+        font-size: 20px;
+      }
+      input {
+        margin-bottom: 10px;
+        height: 22px;
+        border-radius: 10px;
+      }
+      #submit {
+        margin-left: 50px;
+        height: 30px;
+        width: 150px;
+        font-size: 20px;
+      }
+      #head {
+        margin-bottom: 8px;
+        margin-left: 80px;
+        margin-top: 5px;
+      }
+      label {
+        border-color: skyblue;
+      }
+      .com {
+        color: red;
+        margin: 0;
+        padding: 0;
+        font-size: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="container">
+      <form action="" onsubmit="return formvalidation();" id="formcontent">
+        <h2 id="head">Login</h2>
+        <label for="firstname">Firstname:</label>
+        <input type="text" placeholder="firstname" id="firstname" /><br />
+        <p id="firstnameerr" class="com"></p>
+
+        <label for="lastname">Lastname:</label>
+        <input type="text" placeholder="lastname" id="lastname" /><br />
+        <p id="lastnameerr" class="com"></p>
+
+        <label for="email">Email ID:</label>
+        <input type="text" placeholder="email" id="email" /><br />
+        <p id="emailerr" class="com"></p>
+        <p id="valid"></p>
+        <label for="numberph">Phone number:</label>
+        <input type="text" placeholder="phone number" id="numberph" /><br />
+        <p id="numbererr" class="com"></p>
+        <input type="submit" value="Submit" id="submit" />
+  </form>
+        
+        <script>
+          const firstname = document.getElementById("firstname");
+          const lastname = document.getElementById("lastname");
+          const email = document.getElementById("email");
+          const numberph = document.getElementById("numberph");
+
+     
+          function formvalidation() {
+       
+  let formcubmit = 1;
+            if (firstname.value == "") {
+              document.getElementById("firstnameerr").innerHTML =
+                " please enter firstname";
+              formcubmit = 0;
+            } else if (firstname.value.length < 4) {
+              document.getElementById("firstnameerr").innerHTML =
+                " please enter atleast four character";
+              formcubmit = 0;
+            } else {
+              document.getElementById("firstnameerr").innerHTML = "";
+              // formcubmit = 1;
+            }
+            if (lastname.value == "") {
+              document.getElementById("lastnameerr").innerHTML =
+                " please enter lasttname";
+              formcubmit = 0;
+            } else if (lastname.value.length < 4) {
+              document.getElementById("lastnameerr").innerHTML =
+                " please enter atleat four character";
+              formcubmit = 0;
+            } else if (lastname.value == firstname.value) {
+              document.getElementById("lastnameerr").innerHTML =
+                " lastname should not be match to fistname";
+              formcubmit = 0;
+            } else {
+              document.getElementById("lastnameerr").innerHTML = "";
+              // formcubmit = 1;
+            }
+                const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            let str = "A1B2deC3";
+            if (email.value == "") {
+              document.getElementById("emailerr").innerHTML =
+                "please enter email";
+              formcubmit = 0;
+            } else if (!regex.test(email.value)) {
+              document.getElementById("emailerr").innerHTML = "invalid email ";
+              formcubmit = 0;
+            } else {
+              document.getElementById("emailerr").innerHTML = "";
+              // formcubmit = 1;
+            }
+            if (numberph.value == "") {
+              document.getElementById("numbererr").innerHTML =
+                "please enter mobile number";
+              formcubmit = 0;
+            } else if (numberph.value.length !== 10) {
+              document.getElementById("numbererr").innerHTML =
+                "invalid number must be in ten digits";
+              formcubmit = 0;
+            } else {
+              document.getElementById("numbererr").innerHTML = "";
+              // formcubmit = 1;
+            }
+            if (formcubmit) {
+              return true;
+            } else {
+              return false;
+            }
+          }
+                                              
+
+
+
+                
+        </script>
+      </form>
+    </div>
+  </body>
+</html>
+
